@@ -2,8 +2,8 @@ import 'package:equatable/equatable.dart';
 
 /// Class representing a character from Rick and Morty
 /// with all relevant details.
-class Person extends Equatable {
-  const Person({
+class Character extends Equatable {
+  const Character({
     required this.id,
     required this.name,
     required this.status,
