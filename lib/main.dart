@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:rick_morty/core/router/router.dart';
+import 'package:rick_morty/shared/theme/theme.dart';
 
 void main() {
   runApp(const MainApp());
@@ -20,6 +21,8 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: _router.config(),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
     );
   }
 }
