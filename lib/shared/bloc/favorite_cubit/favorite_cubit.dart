@@ -7,7 +7,10 @@ import 'package:rick_morty/domain/repository/character_reposiotry.dart';
 part 'favorite_state.dart';
 
 class FavoriteCubit extends Cubit<FavoriteState> {
-  FavoriteCubit(this.characterRepository) : super(FavoriteState());
+  FavoriteCubit(this.characterRepository) : super(FavoriteState()) {
+    // Important to fill initial state with real data
+    loadFavorites();
+  }
 
   final CharacterRepository characterRepository;
 
@@ -24,7 +27,24 @@ class FavoriteCubit extends Cubit<FavoriteState> {
     }
   }
 
-  Future<void> addToFavorites({required Character character}) async {
-    await characterRepository.saveCharacter(character: character);
+  Future<void> toggleFavorite(Character character) async {
+    final favorites = List<Character>.from(state.favorites);
+    final isFavorite = favorites.any((fav) => fav.id == character.id);
+
+    try {
+      if (isFavorite) {
+        // Remove from local repository
+        await characterRepository.removeFavoriteCharacter(character.id);
+        favorites.removeWhere((fav) => fav.id == character.id);
+      } else {
+        // Save to local repository
+        await characterRepository.saveCharacter(character: character);
+        favorites.add(character);
+      }
+      emit(FavoriteState(favorites: favorites));
+    } catch (e) {
+      // Error handling
+      emit(FavoriteState(favorites: state.favorites, error: e.toString()));
+    }
   }
 }

@@ -56,8 +56,9 @@ class _CharacterCardState extends State<CharacterCard> {
   /// Builds the top part of the card: Image + Status Badge
   Widget _buildImageWithStatus(BuildContext context) {
     final theme = Theme.of(context);
-    final favoriteCubit = context.read<FavoriteCubit>()..loadFavorites();
-
+    final bool isCurrentlyFavorite = context.select(
+  (FavoriteCubit cubit) => cubit.state.favorites.any((fav) => fav.id == widget.character.id)
+);
     return Stack(
       children: [
         // The Character Image
@@ -107,21 +108,18 @@ class _CharacterCardState extends State<CharacterCard> {
             ),
             child: IconButton(
               onPressed: () {
-                favoriteCubit.addToFavorites(character: widget.character);
+                context.read<FavoriteCubit>().toggleFavorite(widget.character);
               },
               padding: EdgeInsets.zero,
               visualDensity: VisualDensity.compact,
-              icon: BlocBuilder<FavoriteCubit, FavoriteState>(
-                bloc: favoriteCubit,
-                builder: (context, state) {
-                  return Icon(
+              icon: Icon(
                     Icons.favorite,
-                    color: widget.character.isFavorite
-                        ? Colors.red
-                        : null,
+                    color: isCurrentlyFavorite
+        ? Colors.red
+        : theme.colorScheme.onSurface.withValues(alpha: 0.6),
                     size: 22,
-                  );
-                },
+                  
+                
               ), // Default 'not favorited' icon
               color: theme.colorScheme.onSurface, // White icon for visibility
               tooltip: 'Add to favorites',

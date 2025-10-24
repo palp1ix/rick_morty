@@ -54,8 +54,19 @@ class CharacterRepositoryImpl implements CharacterRepository {
   ) async {
     try {
       final characters = await _localFavoriteDatasource.getFavoriteCharacters();
-      // Return success result without value
+      // Return success result with characters
       return Success(characters);
+    } catch (e) {
+      return Failure(AppException(message: e.toString()));
+    }
+  }
+  
+  @override
+  Future<Result<void, AppException>> removeFavoriteCharacter(int id) async {
+    try {
+      await _localFavoriteDatasource.removeFavoriteCharacter(id);
+      // Return success result without value
+      return Success(null);
     } catch (e) {
       return Failure(AppException(message: e.toString()));
     }

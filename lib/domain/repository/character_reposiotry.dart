@@ -12,5 +12,9 @@ abstract interface class CharacterRepository {
     required Character character,
   });
 
+  // Method to get list of favorite characters
   Future<Result<List<Character>, AppException>> getFavoriteCharacters();
+
+  // Method to remove favorite character by id
+  Future<Result<void, AppException>> removeFavoriteCharacter(int id);
 }
