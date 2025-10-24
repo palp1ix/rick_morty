@@ -90,22 +90,22 @@ class CharacterCard extends StatelessWidget {
 
         // Favourite button (Pinned to Top-Right)
         Positioned(
-          top: 8.0, // 8.0 to account for IconButton's built-in padding
+          top: 4,
           right: 8.0,
           child: Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surface.withValues(
-                alpha: 0.5,
-              ), // Semi-transparent background
               shape: BoxShape.circle,
+              color: theme.colorScheme.surface.withValues(alpha: 0.4),
             ),
             child: IconButton(
               onPressed: () {
                 debugPrint('Favorite button tapped for ${character.name}');
               },
+              padding: EdgeInsets.zero,
+              visualDensity: VisualDensity.compact,
               icon: Icon(
-                Icons.star_outline_rounded,
-                size: 28,
+                Icons.favorite,
+                size: 22,
               ), // Default 'not favorited' icon
               color: theme.colorScheme.onSurface, // White icon for visibility
               tooltip: 'Add to favorites',
