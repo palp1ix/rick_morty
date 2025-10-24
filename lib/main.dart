@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_morty/core/router/router.dart';
+import 'package:rick_morty/features/home/bloc/character_cubit.dart';
+import 'package:rick_morty/service_locator.dart';
 import 'package:rick_morty/shared/theme/theme.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await configureDependecies();
   runApp(const MainApp());
 }
 
@@ -18,11 +23,16 @@ class _MainAppState extends State<MainApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      routerConfig: _router.config(),
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => sl<CharacterCubit>())
+      ],
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routerConfig: _router.config(),
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+      ),
     );
   }
 }
