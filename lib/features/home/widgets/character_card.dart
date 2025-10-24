@@ -1,5 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rick_morty/core/router/router.gr.dart';
 import 'package:rick_morty/domain/entities/character.dart';
 import 'package:rick_morty/shared/bloc/favorite_cubit/favorite_cubit.dart';
 
@@ -33,22 +35,28 @@ class _CharacterCardState extends State<CharacterCard> {
     // Use theme's card theme for consistent styling
     final cardTheme = Theme.of(context).cardTheme;
 
-    return Card(
-      margin: cardTheme.margin,
-      shape: cardTheme.shape,
-      clipBehavior: Clip.antiAlias,
-      elevation: cardTheme.elevation,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Image part
-          AspectRatio(
-            aspectRatio: 1.2, // Gives the image a consistent widescreen feel
-            child: _buildImageWithStatus(context),
-          ),
-          // Info part
-          Expanded(child: _buildCharacterInfo(context)),
-        ],
+    return GestureDetector(
+      onTap: () {
+        // Push to details screen
+        context.router.push(CharacterDetailRoute(character: widget.character));
+      },
+      child: Card(
+        margin: cardTheme.margin,
+        shape: cardTheme.shape,
+        clipBehavior: Clip.antiAlias,
+        elevation: cardTheme.elevation,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Image part
+            AspectRatio(
+              aspectRatio: 1.2, // Gives the image a consistent widescreen feel
+              child: _buildImageWithStatus(context),
+            ),
+            // Info part
+            Expanded(child: _buildCharacterInfo(context)),
+          ],
+        ),
       ),
     );
   }
@@ -57,7 +65,8 @@ class _CharacterCardState extends State<CharacterCard> {
   Widget _buildImageWithStatus(BuildContext context) {
     final theme = Theme.of(context);
     final bool isCurrentlyFavorite = context.select(
-        (FavoriteCubit cubit) => cubit.state.favorites.any((fav) => fav.id == widget.character.id)
+      (FavoriteCubit cubit) =>
+          cubit.state.favorites.any((fav) => fav.id == widget.character.id),
     );
     return Stack(
       children: [
@@ -113,13 +122,11 @@ class _CharacterCardState extends State<CharacterCard> {
               padding: EdgeInsets.zero,
               visualDensity: VisualDensity.compact,
               icon: Icon(
-                    Icons.favorite,
-                    color: isCurrentlyFavorite
-                ? Colors.red
-                : theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                    size: 22,
-                  
-                
+                Icons.favorite,
+                color: isCurrentlyFavorite
+                    ? Colors.red
+                    : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                size: 22,
               ), // Default 'not favorited' icon
               color: theme.colorScheme.onSurface, // White icon for visibility
               tooltip: 'Add to favorites',

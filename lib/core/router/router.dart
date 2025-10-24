@@ -13,5 +13,6 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: FavoritesRoute.page),
       ],
     ),
+    AutoRoute(page: CharacterDetailRoute.page),
   ];
 }
