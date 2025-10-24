@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:rick_morty/domain/models/character.dart';
+import 'package:rick_morty/domain/entities/character.dart';
 
 class CharacterPage extends Equatable {
   const CharacterPage({required this.characters, required this.hasNextPage});

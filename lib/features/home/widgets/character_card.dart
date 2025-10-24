@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:rick_morty/domain/models/character.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rick_morty/domain/entities/character.dart';
+import 'package:rick_morty/shared/bloc/favorite_cubit/favorite_cubit.dart';
 
 /// A card widget to display summary information about a single character.
-class CharacterCard extends StatelessWidget {
+class CharacterCard extends StatefulWidget {
   final Character character;
 
   const CharacterCard({super.key, required this.character});
 
+  @override
+  State<CharacterCard> createState() => _CharacterCardState();
+}
+
+class _CharacterCardState extends State<CharacterCard> {
   /// Helper to get a dynamic icon for gender
   IconData _getGenderIcon(String gender) {
     switch (gender) {
@@ -49,13 +56,14 @@ class CharacterCard extends StatelessWidget {
   /// Builds the top part of the card: Image + Status Badge
   Widget _buildImageWithStatus(BuildContext context) {
     final theme = Theme.of(context);
+    final favoriteCubit = context.read<FavoriteCubit>()..loadFavorites();
 
     return Stack(
       children: [
         // The Character Image
         Positioned.fill(
           child: Image.network(
-            character.image,
+            widget.character.image,
             fit: BoxFit.cover,
             loadingBuilder: (context, child, loadingProgress) {
               if (loadingProgress == null) return child;
@@ -85,7 +93,7 @@ class CharacterCard extends StatelessWidget {
         Positioned(
           top: 12.0,
           left: 12.0,
-          child: _StatusBadge(status: character.status),
+          child: _StatusBadge(status: widget.character.status),
         ),
 
         // Favourite button (Pinned to Top-Right)
@@ -99,13 +107,21 @@ class CharacterCard extends StatelessWidget {
             ),
             child: IconButton(
               onPressed: () {
-                debugPrint('Favorite button tapped for ${character.name}');
+                favoriteCubit.addToFavorites(character: widget.character);
               },
               padding: EdgeInsets.zero,
               visualDensity: VisualDensity.compact,
-              icon: Icon(
-                Icons.favorite,
-                size: 22,
+              icon: BlocBuilder<FavoriteCubit, FavoriteState>(
+                bloc: favoriteCubit,
+                builder: (context, state) {
+                  return Icon(
+                    Icons.favorite,
+                    color: widget.character.isFavorite
+                        ? Colors.red
+                        : null,
+                    size: 22,
+                  );
+                },
               ), // Default 'not favorited' icon
               color: theme.colorScheme.onSurface, // White icon for visibility
               tooltip: 'Add to favorites',
@@ -133,7 +149,7 @@ class CharacterCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                character.name,
+                widget.character.name,
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -142,7 +158,7 @@ class CharacterCard extends StatelessWidget {
               ),
               const SizedBox(height: 4.0),
               Text(
-                character.species,
+                widget.character.species,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.7),
                 ),
@@ -156,19 +172,19 @@ class CharacterCard extends StatelessWidget {
               _CharacterInfoRow(
                 icon: Icons.place_outlined,
                 label: 'Last Seen:',
-                value: character.location.name,
+                value: widget.character.location.name,
               ),
               const SizedBox(height: 4.0),
               _CharacterInfoRow(
                 icon: Icons.trip_origin_outlined,
                 label: 'Origin:',
-                value: character.origin.name,
+                value: widget.character.origin.name,
               ),
               const SizedBox(height: 4.0),
               _CharacterInfoRow(
-                icon: _getGenderIcon(character.gender),
+                icon: _getGenderIcon(widget.character.gender),
                 label: 'Gender:',
-                value: character.gender,
+                value: widget.character.gender,
               ),
             ],
           ),

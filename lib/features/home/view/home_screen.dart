@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rick_morty/domain/models/character.dart';
+import 'package:rick_morty/domain/entities/character.dart';
 import 'package:rick_morty/features/home/bloc/character_cubit.dart';
 import 'package:rick_morty/features/home/bloc/character_state.dart';
 import 'package:rick_morty/features/home/widgets/character_card.dart';

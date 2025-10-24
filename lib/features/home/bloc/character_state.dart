@@ -1,4 +1,4 @@
-import 'package:rick_morty/domain/models/character.dart';
+import 'package:rick_morty/domain/entities/character.dart';
 
 class CharacterState {
   final List<Character> characters;

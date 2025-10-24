@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:rick_morty/data/models/info/info_model.dart';
 import 'package:rick_morty/data/models/character/character_model.dart';
-import 'package:rick_morty/domain/models/character_page.dart';
+import 'package:rick_morty/domain/entities/character_page.dart';
 
 part 'request_result_model.g.dart';
 

@@ -6,6 +6,7 @@ class Character extends Equatable {
   const Character({
     required this.id,
     required this.name,
+    this.isFavorite = false,
     required this.status,
     required this.species,
     required this.type,
@@ -20,6 +21,7 @@ class Character extends Equatable {
 
   final int id;
   final String name;
+  final bool isFavorite;
   final String status;
   final String species;
   final String type;

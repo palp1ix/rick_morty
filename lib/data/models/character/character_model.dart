@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:rick_morty/domain/models/character.dart';
+import 'package:rick_morty/domain/entities/character.dart';
 
 part 'character_model.g.dart';
 
