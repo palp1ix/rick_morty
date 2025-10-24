@@ -3,21 +3,24 @@ import 'package:rick_morty/core/error/exception.dart';
 import 'package:rick_morty/data/models/request_result/request_result_model.dart';
 
 // Abstract interface that describe remote datasource
-abstract interface class RemoteDatasource {
+abstract interface class CharactersRemoteDatasource {
   Future<RequestResultModel> fetchCharactersPage({required int page});
 }
 
 // Remote datasource implementation
 // for characters, locations, episodes fetching
-class RemoteDatasourceImpl implements RemoteDatasource {
-  RemoteDatasourceImpl({required Dio dio}) : _dio = dio;
+class CharactersRemoteDatasourceImpl implements CharactersRemoteDatasource {
+  CharactersRemoteDatasourceImpl({required Dio dio}) : _dio = dio;
 
   final Dio _dio;
 
   @override
   Future<RequestResultModel> fetchCharactersPage({required int page}) async {
     try {
-      final response = await _dio.get('/character', queryParameters: {'page': page});
+      final response = await _dio.get(
+        '/character',
+        queryParameters: {'page': page},
+      );
 
       // If have succeed response from API
       if (response.statusCode == 200) {

@@ -55,6 +55,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       body: BlocBuilder<CharacterCubit, CharacterState>(
         // No need to provide 'bloc' if it's coming from a BlocProvider
@@ -66,9 +68,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
             slivers: [
               SliverAppBar(
-                title: Text('Characters'),
+                title: Text(
+                  'Characters',
+                  style: TextStyle(color: theme.colorScheme.onSurface),
+                ),
                 surfaceTintColor: Colors.transparent,
                 pinned: true,
+                backgroundColor: theme.colorScheme.surface,
               ),
               _CharacterGridView(
                 characters: state.characters,
