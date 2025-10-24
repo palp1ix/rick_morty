@@ -3,9 +3,12 @@ import 'package:rick_morty/core/router/router.gr.dart';
 
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
-
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: HomeRoute.page, initial: true)
+    AutoRoute(
+      page: MainLayout.page,
+      initial: true,
+      children: [AutoRoute(page: HomeRoute.page)],
+    ),
   ];
 }

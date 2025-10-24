@@ -9,21 +9,38 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i2;
+import 'package:auto_route/auto_route.dart' as _i3;
 import 'package:rick_morty/features/home/view/home_screen.dart' as _i1;
+import 'package:rick_morty/features/main_layout/main_layout.dart' as _i2;
 
 /// generated route for
 /// [_i1.HomeScreen]
-class HomeRoute extends _i2.PageRouteInfo<void> {
-  const HomeRoute({List<_i2.PageRouteInfo>? children})
+class HomeRoute extends _i3.PageRouteInfo<void> {
+  const HomeRoute({List<_i3.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i2.PageInfo page = _i2.PageInfo(
+  static _i3.PageInfo page = _i3.PageInfo(
     name,
     builder: (data) {
       return const _i1.HomeScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i2.MainLayout]
+class MainLayout extends _i3.PageRouteInfo<void> {
+  const MainLayout({List<_i3.PageRouteInfo>? children})
+    : super(MainLayout.name, initialChildren: children);
+
+  static const String name = 'MainLayout';
+
+  static _i3.PageInfo page = _i3.PageInfo(
+    name,
+    builder: (data) {
+      return const _i2.MainLayout();
     },
   );
 }
