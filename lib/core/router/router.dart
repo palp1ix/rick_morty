@@ -8,7 +8,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       page: MainLayout.page,
       initial: true,
-      children: [AutoRoute(page: HomeRoute.page)],
+      children: [
+        AutoRoute(page: HomeRoute.page),
+        AutoRoute(page: FavoritesRoute.page),
+      ],
     ),
   ];
 }

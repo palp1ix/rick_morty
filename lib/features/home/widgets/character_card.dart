@@ -57,8 +57,8 @@ class _CharacterCardState extends State<CharacterCard> {
   Widget _buildImageWithStatus(BuildContext context) {
     final theme = Theme.of(context);
     final bool isCurrentlyFavorite = context.select(
-  (FavoriteCubit cubit) => cubit.state.favorites.any((fav) => fav.id == widget.character.id)
-);
+        (FavoriteCubit cubit) => cubit.state.favorites.any((fav) => fav.id == widget.character.id)
+    );
     return Stack(
       children: [
         // The Character Image
@@ -115,8 +115,8 @@ class _CharacterCardState extends State<CharacterCard> {
               icon: Icon(
                     Icons.favorite,
                     color: isCurrentlyFavorite
-        ? Colors.red
-        : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                ? Colors.red
+                : theme.colorScheme.onSurface.withValues(alpha: 0.6),
                     size: 22,
                   
                 
