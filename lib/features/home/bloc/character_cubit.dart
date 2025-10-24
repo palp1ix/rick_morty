@@ -25,7 +25,7 @@ class CharacterCubit extends Cubit<CharacterState> {
               emit(
                 state.copyWith(
                   // Add new characters to the existing list
-                  characters: state.characters..addAll(characterPage.characters),
+                  characters: List.of(state.characters)..addAll(characterPage.characters),
                   currentPage: state.currentPage + 1,
                   hasNextPage: characterPage.hasNextPage,
                   isLoading: false,
