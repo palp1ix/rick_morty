@@ -37,19 +37,19 @@ class CharacterCard extends StatelessWidget {
           // Image part
           AspectRatio(
             aspectRatio: 1.2, // Gives the image a consistent widescreen feel
-            child: _buildImageWithStatus(),
+            child: _buildImageWithStatus(context),
           ),
           // Info part
-          Expanded(
-            child: _buildCharacterInfo(context),
-          ),
+          Expanded(child: _buildCharacterInfo(context)),
         ],
       ),
     );
   }
 
   /// Builds the top part of the card: Image + Status Badge
-  Widget _buildImageWithStatus() {
+  Widget _buildImageWithStatus(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Stack(
       children: [
         // The Character Image
@@ -60,10 +60,10 @@ class CharacterCard extends StatelessWidget {
             loadingBuilder: (context, child, loadingProgress) {
               if (loadingProgress == null) return child;
               return Center(
-                child: CircularProgressIndicator(
+                child: CircularProgressIndicator.adaptive(
                   value: loadingProgress.expectedTotalBytes != null
                       ? loadingProgress.cumulativeBytesLoaded /
-                          loadingProgress.expectedTotalBytes!
+                            loadingProgress.expectedTotalBytes!
                       : null,
                 ),
               );
@@ -80,11 +80,37 @@ class CharacterCard extends StatelessWidget {
             },
           ),
         ),
-        // The Status Badge
+
+        // The Status Badge (Pinned to Top-Left)
         Positioned(
-          top: 8.0,
-          right: 8.0,
+          top: 12.0,
+          left: 12.0,
           child: _StatusBadge(status: character.status),
+        ),
+
+        // Favourite button (Pinned to Top-Right)
+        Positioned(
+          top: 8.0, // 8.0 to account for IconButton's built-in padding
+          right: 8.0,
+          child: Container(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface.withValues(
+                alpha: 0.5,
+              ), // Semi-transparent background
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              onPressed: () {
+                debugPrint('Favorite button tapped for ${character.name}');
+              },
+              icon: Icon(
+                Icons.star_outline_rounded,
+                size: 28,
+              ), // Default 'not favorited' icon
+              color: theme.colorScheme.onSurface, // White icon for visibility
+              tooltip: 'Add to favorites',
+            ),
+          ),
         ),
       ],
     );

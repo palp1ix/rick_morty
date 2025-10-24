@@ -49,30 +49,32 @@ class _HomeScreenState extends State<HomeScreen> {
         _cubit.state.hasNextPage) {
       // Access the cubit safely and fetch more data
       // The cubit itself should prevent duplicate requests if one is already loading
-        _cubit.fetchCharacters();
+      _cubit.fetchCharacters();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    // Use theme colors for the AppBar
-    final theme = Theme.of(context);
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Rick & Morty Characters'),
-        backgroundColor: theme.colorScheme.surfaceVariant,
-        elevation: 0,
-      ),
       body: BlocBuilder<CharacterCubit, CharacterState>(
         // No need to provide 'bloc' if it's coming from a BlocProvider
         builder: (context, state) {
           // The original logic handles initial load (empty list -> shows loader)
           // and pagination load. We just pass the state down.
-          return _CharacterGridView(
-            scrollController: _scrollController,
-            characters: state.characters,
-            hasNextPage: state.hasNextPage,
+          return CustomScrollView(
+            controller: _scrollController,
+
+            slivers: [
+              SliverAppBar(
+                title: Text('Characters'),
+                surfaceTintColor: Colors.transparent,
+                pinned: true,
+              ),
+              _CharacterGridView(
+                characters: state.characters,
+                hasNextPage: state.hasNextPage,
+              ),
+            ],
           );
         },
       ),
@@ -83,26 +85,22 @@ class _HomeScreenState extends State<HomeScreen> {
 /// Displays the grid of characters and handles the pagination loader
 class _CharacterGridView extends StatelessWidget {
   const _CharacterGridView({
-    required this.scrollController,
     required this.characters,
     required this.hasNextPage,
   });
 
-  final ScrollController scrollController;
   final List<Character> characters;
   final bool hasNextPage;
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: const EdgeInsets.all(12.0),
+    return SliverGrid.builder(
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 220.0, // Optimized for the new card design
         mainAxisSpacing: 12.0,
         crossAxisSpacing: 12.0,
-        childAspectRatio: 0.75, // Adjust for a slightly taller card
+        childAspectRatio: 0.63, // Adjust for a slightly taller card
       ),
-      controller: scrollController,
       itemCount: hasNextPage
           ? characters.length +
                 1 // +1 for loading indicator
@@ -110,7 +108,7 @@ class _CharacterGridView extends StatelessWidget {
       itemBuilder: (context, index) {
         if (index >= characters.length) {
           // Reached end of list, show pagination loader
-          return const Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator.adaptive());
         }
         // Display character tile
         return CharacterCard(character: characters[index]);
