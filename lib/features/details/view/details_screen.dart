@@ -22,7 +22,6 @@ class CharacterDetailScreen extends StatelessWidget {
               const SizedBox(height: 24),
               _CreationDate(created: character.created),
               const SizedBox(height: 16),
-
               _InfoCard(character: character),
               const SizedBox(height: 16),
               _LocationInfo(

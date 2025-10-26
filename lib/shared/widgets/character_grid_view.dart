@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:rick_morty/domain/entities/character.dart';
-import 'package:rick_morty/features/home/widgets/character_card.dart';
+import 'package:rick_morty/shared/widgets/character_card.dart';
 
 /// Displays the grid of characters and handles the pagination loader
 class CharacterGridView extends StatelessWidget {
