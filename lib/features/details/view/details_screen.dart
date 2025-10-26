@@ -18,20 +18,19 @@ class CharacterDetailScreen extends StatelessWidget {
         slivers: [
           _CharacterDetailAppBar(character: character),
           SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                const SizedBox(height: 24),
-                _InfoCard(character: character),
-                const SizedBox(height: 16),
-                _LocationInfo(
-                  origin: character.origin,
-                  location: character.location,
-                ),
-                const SizedBox(height: 16),
-                _CreationDate(created: character.created),
-                const SizedBox(height: 24),
-              ],
-            ),
+            delegate: SliverChildListDelegate([
+              const SizedBox(height: 24),
+              _CreationDate(created: character.created),
+              const SizedBox(height: 16),
+
+              _InfoCard(character: character),
+              const SizedBox(height: 16),
+              _LocationInfo(
+                origin: character.origin,
+                location: character.location,
+              ),
+              const SizedBox(height: 24),
+            ]),
           ),
         ],
       ),
@@ -60,31 +59,28 @@ class _CharacterDetailAppBar extends StatelessWidget {
         title: Text(
           character.name,
           style: theme.textTheme.displayLarge?.copyWith(
-            color: theme.colorScheme.onPrimary,
+            color: Colors.white,
             fontSize: 20,
           ),
         ),
-        background: Hero(
-          tag: 'character_image_${character.id}',
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.network(
-                character.image,
-                fit: BoxFit.cover,
-              ),
-              // Gradient overlay for better title readability.
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment(0.0, 0.5),
-                    end: Alignment.center,
-                    colors: <Color>[Color(0x60000000), Color(0x00000000)],
-                  ),
+        background: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.network(character.image, fit: BoxFit.cover),
+            // Gradient overlay for better title readability.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: <Color>[
+                    Color.fromARGB(200, 0, 0, 0),
+                    Color(0x00000000),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -136,7 +132,12 @@ class _InfoColumn extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text(value, style: theme.textTheme.titleMedium),
+        Text(
+          value,
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: theme.primaryColor,
+          ),
+        ),
       ],
     );
   }
@@ -161,13 +162,13 @@ class _LocationInfo extends StatelessWidget {
           Text('Locations', style: theme.textTheme.displayLarge),
           const SizedBox(height: 16),
           _LocationDetailRow(
-            icon: Icons.flight_takeoff_outlined,
+            icon: Icons.flight_takeoff_rounded,
             label: 'Origin',
             location: origin.name,
           ),
           const SizedBox(height: 12),
           _LocationDetailRow(
-            icon: Icons.location_on_outlined,
+            icon: Icons.location_on_rounded,
             label: 'Last Known Location',
             location: location.name,
           ),
@@ -194,15 +195,17 @@ class _LocationDetailRow extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(icon, color: theme.colorScheme.primary, size: 20),
-        const SizedBox(width: 12),
+        Icon(icon, color: theme.colorScheme.primary),
+        const SizedBox(width: 15),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 label,
-                style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w300),
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               Text(
                 location,
@@ -234,8 +237,9 @@ class _CreationDate extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'First seen on: $formattedDate',
+            'Created: $formattedDate',
             style: theme.textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.bold,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
