@@ -66,7 +66,7 @@ class _CharacterCardState extends State<CharacterCard> {
     final theme = Theme.of(context);
     final bool isCurrentlyFavorite = context.select(
       (FavoriteCubit cubit) =>
-          cubit.state.favorites.any((fav) => fav.id == widget.character.id),
+          cubit.state.favoriteIds.contains(widget.character.id),
     );
     return Stack(
       children: [

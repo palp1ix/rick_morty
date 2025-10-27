@@ -30,7 +30,7 @@ class FavoritesScreen extends StatelessWidget {
                 backgroundColor: theme.colorScheme.surface,
               ),
               CharacterGridView(
-                characters: state.favorites,
+                characters: state.favoritesList,
                 hasNextPage: false,
               ),
             ],

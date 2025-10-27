@@ -14,37 +14,39 @@ class FavoriteCubit extends Cubit<FavoriteState> {
 
   final CharacterRepository characterRepository;
 
-  Future<void> loadFavorites() async {
-    // Get result from repository
+Future<void> loadFavorites() async {
     final result = await characterRepository.getFavoriteCharacters();
 
-    // Handle the result
     switch (result) {
       case Success(value: final favorites):
-        emit(FavoriteState(favorites: favorites));
+        // Create both the list and the set of IDs
+        final favoriteIds = favorites.map((char) => char.id).toSet();
+        emit(state.copyWith(favoritesList: favorites, favoriteIds: favoriteIds, error: null)); // Clear error on success
       case Failure(exception: final exception):
-        emit(FavoriteState(error: exception.message));
+        emit(state.copyWith(error: exception.message));
     }
   }
 
-  Future<void> toggleFavorite(Character character) async {
-    final favorites = List<Character>.from(state.favorites);
-    final isFavorite = favorites.any((fav) => fav.id == character.id);
+Future<void> toggleFavorite(Character character) async {
+    final currentList = List<Character>.from(state.favoritesList);
+    final currentIds = Set<int>.from(state.favoriteIds);
+    final isFavorite = currentIds.contains(character.id);
 
     try {
       if (isFavorite) {
-        // Remove from local repository
         await characterRepository.removeFavoriteCharacter(character.id);
-        favorites.removeWhere((fav) => fav.id == character.id);
+        currentList.removeWhere((fav) => fav.id == character.id);
+        currentIds.remove(character.id);
       } else {
-        // Save to local repository
         await characterRepository.saveCharacter(character: character);
-        favorites.add(character);
+        currentList.add(character); // Consider sorting or adding to the beginning if needed
+        currentIds.add(character.id);
       }
-      emit(FavoriteState(favorites: favorites));
+      // Emit the new state with updated list and set, clear error
+      emit(state.copyWith(favoritesList: currentList, favoriteIds: currentIds, error: null));
     } catch (e) {
-      // Error handling
-      emit(FavoriteState(favorites: state.favorites, error: e.toString()));
+      // Emit state with error, keeping previous favorites
+       emit(state.copyWith(error: e.toString()));
     }
   }
 }
