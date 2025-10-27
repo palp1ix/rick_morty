@@ -92,9 +92,7 @@ class AppTheme {
       onPrimary: _darkOnPrimaryColor,
       secondary: _accentColor,
       onSecondary: Colors.black,
-      background: _darkBackgroundColor,
-      onBackground: _darkTextColor,
-      surface: _darkSurfaceColor,
+      surface: _darkBackgroundColor,
       onSurface: _darkTextColor,
       error: Colors.red,
       onError: Colors.black,
@@ -102,7 +100,7 @@ class AppTheme {
 
     // --- Component Themes (Dark) ---
     appBarTheme: const AppBarTheme(
-      color: _darkSurfaceColor, // Darker app bar
+      backgroundColor: _darkSurfaceColor, // Darker app bar
       foregroundColor: _darkTextColor, // Icon/text color
       elevation: 0,
       centerTitle: true,
