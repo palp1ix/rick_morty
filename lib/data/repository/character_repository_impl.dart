@@ -4,6 +4,7 @@ import 'package:rick_morty/data/datasource/characters_remote_datasource.dart';
 import 'package:rick_morty/data/datasource/favorite_local_datasource.dart';
 import 'package:rick_morty/domain/entities/character.dart';
 import 'package:rick_morty/domain/entities/character_page.dart';
+import 'package:rick_morty/domain/entities/filters.dart';
 import 'package:rick_morty/domain/repository/character_reposiotry.dart';
 
 class CharacterRepositoryImpl implements CharacterRepository {
@@ -19,11 +20,12 @@ class CharacterRepositoryImpl implements CharacterRepository {
   @override
   Future<Result<CharacterPage, AppException>> getCharactersPage({
     required int page,
+    required Filters? filters
   }) async {
     try {
       // Fetch characters from remote repository for specific page
       final datasourceResponse = await _remoteCharacterDatasource
-          .fetchCharactersPage(page: page);
+          .fetchCharactersPage(page: page, filters: filters);
 
       // Map models to entities
       final charactersPage = datasourceResponse.toEntity();

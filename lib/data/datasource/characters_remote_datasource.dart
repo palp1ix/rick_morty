@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:rick_morty/core/error/exception.dart';
-import 'package:rick_morty/data/models/filters/filters.dart';
+import 'package:rick_morty/domain/entities/filters.dart';
 import 'package:rick_morty/data/models/request_result/request_result_model.dart';
 
 // Abstract interface that describe remote datasource
